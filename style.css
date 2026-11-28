@@ -223,7 +223,10 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
   align-items: start;
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 38px; }
-.hero__meta { display: flex; flex-wrap: wrap; gap: 12px; font-family: var(--label); font-size: 0.78rem; letter-spacing: 0.01em; color: var(--text-faint); margin-top: 12px; }
+.hero__meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-family: var(--label); font-size: 0.78rem; letter-spacing: 0.01em; color: var(--text-faint); margin-top: 12px; }
+
+/* location on its own line; the two degrees share the line below */
+.hero__meta-place { flex-basis: 100%; }
 
 .ledger {
   background: linear-gradient(180deg, #FFFFFF, var(--bg-elev));
