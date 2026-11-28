@@ -222,8 +222,8 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
   gap: clamp(24px, 4vw, 56px);
   align-items: start;
 }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 38px; }
-.hero__meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-family: var(--label); font-size: 0.78rem; letter-spacing: 0.01em; color: var(--text-faint); margin-top: 12px; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; }
+.hero__meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-family: var(--label); font-size: 0.78rem; letter-spacing: 0.01em; color: var(--text-faint); margin-top: 26px; }  /* matches the gap above the buttons */
 
 
 .ledger {
@@ -290,8 +290,10 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
   max-width: 46ch;  /* roughly the width of the photo + headline row */
   text-wrap: pretty;
   color: var(--text);
-  margin: 0 0 16px;
+  margin: 0 0 12px;  /* gap between the two intro paragraphs */
 }
+/* hero rhythm: tight within a group, a little more between groups */
+.hero__sub { margin: 22px 0 26px; }
 
 /* (duplicate hero portrait rules removed; single definition above is used) */
 
