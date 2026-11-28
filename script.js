@@ -97,14 +97,18 @@
   /* ---- nav photo: enlarged photo with a "Nice to meet you" greeting ----
      Plain clicks open the overlay; cmd/ctrl/shift/middle clicks still follow
      the link to the image, which is also the no-JS fallback. */
-  var photoLink = document.querySelector(".nav__photo-link");
+  var photoLinks = Array.prototype.slice.call(document.querySelectorAll(".nav__photo-link, .hero__photo-link"));
+  var photoLink = photoLinks[0];
   if (photoLink) {
-    var meet, meetClose, lastFocus;
-    var words = ["It\u2019s", "really", "nice", "to", "meet", "you,"];
+    var meet, meetClose, meetContact, lastFocus;
+    var words = ["Hello,", "I\u2019m", "Mubin."];
+    // contact section lives on the home page; reuse the photo link's path prefix
+    var contactHref = photoLink.getAttribute("href").replace("Photo.jpeg", "") + "#contact";
     var seenKey = "mubin-photo-opened";
     var seen = false;
     try { seen = localStorage.getItem(seenKey) === "1"; } catch (err) {}
-    if (!seen) photoLink.classList.add("is-inviting");
+    var inviteLink = document.querySelector(".hero__photo-link") || photoLink;
+    if (!seen) inviteLink.classList.add("is-inviting");
     var buildMeet = function () {
       meet = document.createElement("div");
       meet.className = "meet";
@@ -118,19 +122,24 @@
             '<span class="meet__line">' +
               words.map(function (w, i) { return '<span class="meet__w" style="--i:' + i + '">' + w + '</span>'; }).join(" ") +
             '</span>' +
-            '<span class="meet__sub">and thank you for dropping by.</span>' +
+            '<span class="meet__sub">Have a look around.</span>' +
+            '<span class="meet__sub meet__sub--last">If there\u2019s anything we could work on together, ' +
+              '<a class="meet__contact" href="' + contactHref + '">I\u2019d love to hear from you</a>.</span>' +
           '</figcaption>' +
         '</figure>' +
         '<button class="meet__close" type="button" aria-label="Close photo">&times;</button>';
       document.body.appendChild(meet);
       meetClose = meet.querySelector(".meet__close");
+      meetContact = meet.querySelector(".meet__contact");
       meet.addEventListener("click", function (e) {
-        if (e.target === meet || e.target === meetClose) closeMeet();
+        if (e.target === meet || e.target === meetClose) closeMeet(true);
       });
+      // close, then let the link scroll to (or load) the contact section
+      meetContact.addEventListener("click", function () { closeMeet(false); });
     };
     var openMeet = function () {
       if (!meet) buildMeet();
-      photoLink.classList.remove("is-inviting");
+      inviteLink.classList.remove("is-inviting");
       try { localStorage.setItem(seenKey, "1"); } catch (err) {}
       lastFocus = document.activeElement;
       meet.classList.remove("is-open");
@@ -139,20 +148,26 @@
       document.documentElement.classList.add("meet-lock");
       meetClose.focus();
     };
-    var closeMeet = function () {
+    var closeMeet = function (restoreFocus) {
       meet.classList.remove("is-open");
       document.documentElement.classList.remove("meet-lock");
-      if (lastFocus) lastFocus.focus();
+      if (restoreFocus && lastFocus) lastFocus.focus();
     };
-    photoLink.addEventListener("click", function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-      e.preventDefault();
-      openMeet();
+    photoLinks.forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        openMeet();
+      });
     });
     document.addEventListener("keydown", function (e) {
       if (!meet || !meet.classList.contains("is-open")) return;
-      if (e.key === "Escape") closeMeet();
-      else if (e.key === "Tab") { e.preventDefault(); meetClose.focus(); }
+      if (e.key === "Escape") closeMeet(true);
+      else if (e.key === "Tab") {
+        // keep focus inside the overlay: alternate between close and contact link
+        e.preventDefault();
+        (document.activeElement === meetClose ? meetContact : meetClose).focus();
+      }
     });
   }
 })();
