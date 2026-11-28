@@ -53,15 +53,6 @@ body {
   overflow-x: hidden;
 }
 
-/* faint cool wash so the white doesn't read flat */
-body::before {
-  content: "";
-  position: fixed; inset: 0;
-  background:
-    radial-gradient(1100px 600px at 78% -8%, rgba(44,110,143,0.05), transparent 60%),
-    radial-gradient(900px 700px at -5% 110%, rgba(127,168,196,0.06), transparent 60%);
-  pointer-events: none; z-index: 0;
-}
 main, .nav, .footer { position: relative; z-index: 1; }
 
 img { max-width: 100%; display: block; }
