@@ -1,7 +1,7 @@
 /* =========================================================
    Mubin Al-Manaf — portfolio
    Direction: career as an institutional cost report
-   Ink ground · champagne accent · Fraunces / Inter / Plex Mono
+   Ink ground · champagne accent · Roboto / Inter
    ========================================================= */
 
 :root {
@@ -22,7 +22,7 @@
   /* type */
   --display: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --body:    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --label:   var(--body);   /* small labels and figures; no monospace */
 
   /* scale */
   --maxw: 1180px;
@@ -90,7 +90,7 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 
 .eyebrow {
   margin: 0 0 18px;
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -148,7 +148,7 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .nav__mark { display: flex; align-items: center; gap: 12px; }
 .nav__mono {
-  font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.1em;
+  font-family: var(--label); font-size: 0.8rem; letter-spacing: 0.1em;
   color: #11141A; background: var(--accent);
   width: 30px; height: 30px; border-radius: 7px;
   display: grid; place-items: center; font-weight: 500;
@@ -206,7 +206,7 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
   align-items: start;
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 38px; }
-.hero__meta { display: flex; flex-wrap: wrap; gap: 12px; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--text-faint); margin-top: 12px; }
+.hero__meta { display: flex; flex-wrap: wrap; gap: 12px; font-family: var(--label); font-size: 0.78rem; letter-spacing: 0.01em; color: var(--text-faint); margin-top: 12px; }
 
 .ledger {
   background: linear-gradient(180deg, var(--bg-elev-2), var(--bg-elev));
@@ -218,7 +218,7 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 }
 .ledger__head {
   display: flex; justify-content: space-between;
-  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.18em;
+  font-family: var(--label); font-size: 0.75rem; letter-spacing: 0.18em;
   color: var(--text-dim); padding-bottom: 16px; margin-bottom: 4px;
   border-bottom: 1px solid var(--line);
 }
@@ -233,21 +233,21 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 .ledger__row dt { color: var(--text-dim); font-size: 0.92rem; }
 .ledger__row dd { margin: 0; display: flex; align-items: baseline; gap: 2px; }
 .ledger__row .num {
-  font-family: var(--mono); font-weight: 500;
+  font-family: var(--label); font-weight: 500;
   font-size: clamp(1.5rem, 3.2vw, 2.05rem); color: var(--text);
   font-variant-numeric: tabular-nums;
 }
-.ledger__row .unit { font-family: var(--mono); color: var(--accent); font-size: 1.05rem; }
+.ledger__row .unit { font-family: var(--label); color: var(--accent); font-size: 1.05rem; }
 .ledger__foot {
   display: flex; justify-content: space-between; align-items: center;
   margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--line);
-  font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--text-dim);
+  font-family: var(--label); font-size: 0.78rem; letter-spacing: 0.01em; color: var(--text-dim);
 }
 .ledger__foot-val { color: var(--accent); }
 
 .hero__scroll {
   display: flex; align-items: center; gap: 12px; margin-top: clamp(40px, 6vw, 72px);
-  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-faint);
+  font-family: var(--label); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-faint);
 }
 
 /* Hero typography tweaks */
@@ -304,7 +304,7 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
   font-family: var(--display); font-weight: 400;
   font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1; letter-spacing: -0.02em; margin: 0 0 16px;
 }
-.stat__num span { font-family: var(--mono); font-size: 0.4em; color: var(--accent); margin-left: 4px; vertical-align: baseline; }
+.stat__num span { font-family: var(--label); font-size: 0.4em; color: var(--accent); margin-left: 4px; vertical-align: baseline; }
 .stat__label { margin: 0; color: var(--text-dim); font-size: 0.9rem; line-height: 1.5; }
 
 /* =========================================================
@@ -316,11 +316,11 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
   padding: clamp(28px, 3.5vw, 44px) 0; border-bottom: 1px solid var(--line-soft);
 }
 .tl__date time {
-  font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.04em; color: var(--accent);
+  font-family: var(--label); font-size: 0.82rem; letter-spacing: 0.01em; color: var(--accent);
   display: inline-block; padding-top: 4px;
 }
 .tl__role { font-family: var(--display); font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-weight: 400; }
-.tl__org { font-family: var(--mono); font-size: 0.82rem; color: var(--text-dim); margin: 6px 0 16px; letter-spacing: 0.03em; }
+.tl__org { font-family: var(--label); font-size: 0.82rem; color: var(--text-dim); margin: 6px 0 16px; letter-spacing: 0.005em; }
 .tl__points { display: grid; gap: 10px; }
 .tl__points li { position: relative; padding-left: 22px; color: var(--text-dim); font-size: 0.97rem; }
 .tl__points li::before {
@@ -341,9 +341,9 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 .section--alt .project { background: var(--bg); }
 .project:hover { transform: translateY(-5px); border-color: rgba(236,234,228,0.40); }
 .project__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
-.project__no { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--accent); }
+.project__no { font-family: var(--label); font-size: 0.78rem; letter-spacing: 0.02em; color: var(--accent); }
 .project__field {
-  font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase;
+  font-family: var(--label); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase;
   color: var(--text-faint); border: 1px solid var(--line); border-radius: 100px; padding: 4px 12px;
 }
 .project__title {
@@ -353,7 +353,7 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 .project__desc { color: var(--text-dim); font-size: 0.96rem; margin: 0 0 24px; flex-grow: 1; }
 .project__tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .project__tags li {
-  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.02em;
+  font-family: var(--label); font-size: 0.72rem; letter-spacing: 0.005em;
   color: var(--text-dim); background: var(--bg-elev-2); border: 1px solid var(--line-soft);
   border-radius: 6px; padding: 5px 10px;
 }
@@ -381,7 +381,7 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 .card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; }
 .card__meta {
   display: flex; justify-content: space-between; gap: 12px;
-  font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.04em; color: var(--text-dim); margin-bottom: 12px;
+  font-family: var(--label); font-size: 0.74rem; letter-spacing: 0.01em; color: var(--text-dim); margin-bottom: 12px;
 }
 .card__title { font-size: 1.05rem; font-weight: 600; line-height: 1.3; margin-bottom: 8px; }
 .card__detail { margin: 0; color: var(--text-dim); font-size: 0.92rem; }
@@ -390,7 +390,7 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 .certs li { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line-soft); }
 .certs__mark { flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; border: 1px solid var(--accent); }
 .certs strong { display: block; font-weight: 600; font-size: 0.98rem; }
-.certs span { color: var(--text-faint); font-size: 0.85rem; font-family: var(--mono); }
+.certs span { color: var(--text-faint); font-size: 0.85rem; font-family: var(--label); }
 
 /* =========================================================
    CONTACT
@@ -407,7 +407,7 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
   padding: 20px 0; border-bottom: 1px solid var(--line); 
 }
 .contact__links li:first-child { border-top: 1px solid var(--line); }
-.contact__k { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-faint); }
+.contact__k { font-family: var(--label); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-faint); }
 .contact__links a { font-size: 1.05rem; transition: color .2s; word-break: break-word; }
 .contact__links a:hover { color: var(--accent); }
 .contact__static { color: var(--text-dim); }
@@ -417,9 +417,9 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
    ========================================================= */
 .footer { border-top: 1px solid var(--line-soft); padding-block: 30px; }
 .footer__inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.footer__mono { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--text-dim); }
+.footer__mono { font-family: var(--label); font-size: 0.78rem; letter-spacing: 0.01em; color: var(--text-dim); }
 .footer__dim { color: var(--text-faint); }
-.footer__link { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--text-dim); transition: color .3s ease; border-bottom: 1px solid transparent; }
+.footer__link { font-family: var(--label); font-size: 0.78rem; letter-spacing: 0.01em; color: var(--text-dim); transition: color .3s ease; border-bottom: 1px solid transparent; }
 .footer__link:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 /* =========================================================
@@ -465,3 +465,7 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
   .contact__links li { grid-template-columns: 1fr; gap: 4px; }
   .nav__photo { width: 30px; height: 30px; object-position: center 12%; }
 }
+
+/* Figures set in --label line up in columns */
+.ledger__row .num, .ledger__foot, .tl__date time, .project__no,
+.certs span, .footer__mono, .stat__num { font-variant-numeric: tabular-nums; }
