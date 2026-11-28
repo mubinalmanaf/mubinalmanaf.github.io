@@ -303,11 +303,6 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 .about__body > p.lead { color: var(--text); margin-bottom: 26px; }
 .about__pillars { display: grid; gap: 4px; margin-top: 36px; border-top: 1px solid var(--line); }
 .about__pillars li { display: flex; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--line-soft); }
-.pillar__mark {
-  flex: none; width: 42px; height: 42px; border-radius: 10px;
-  background: var(--accent-soft); color: var(--accent);
-  display: grid; place-items: center; font-family: var(--display); font-size: 1.2rem;
-}
 .about__pillars h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
 .about__pillars p { margin: 0; color: var(--text-dim); font-size: 0.95rem; }
 
