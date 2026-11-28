@@ -93,4 +93,66 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach(function (s) { activeObs.observe(s); });
   }
+
+  /* ---- nav photo: enlarged photo with a "Nice to meet you" greeting ----
+     Plain clicks open the overlay; cmd/ctrl/shift/middle clicks still follow
+     the link to the image, which is also the no-JS fallback. */
+  var photoLink = document.querySelector(".nav__photo-link");
+  if (photoLink) {
+    var meet, meetClose, lastFocus;
+    var words = ["It\u2019s", "really", "nice", "to", "meet", "you,"];
+    var seenKey = "mubin-photo-opened";
+    var seen = false;
+    try { seen = localStorage.getItem(seenKey) === "1"; } catch (err) {}
+    if (!seen) photoLink.classList.add("is-inviting");
+    var buildMeet = function () {
+      meet = document.createElement("div");
+      meet.className = "meet";
+      meet.setAttribute("role", "dialog");
+      meet.setAttribute("aria-modal", "true");
+      meet.setAttribute("aria-label", "Photo of Mubin Al-Manaf");
+      meet.innerHTML =
+        '<figure class="meet__frame">' +
+          '<img class="meet__photo" alt="Mubin Al-Manaf" src="' + photoLink.getAttribute("href") + '" />' +
+          '<figcaption class="meet__hello">' +
+            '<span class="meet__line">' +
+              words.map(function (w, i) { return '<span class="meet__w" style="--i:' + i + '">' + w + '</span>'; }).join(" ") +
+            '</span>' +
+            '<span class="meet__sub">and thank you for dropping by.</span>' +
+          '</figcaption>' +
+        '</figure>' +
+        '<button class="meet__close" type="button" aria-label="Close photo">&times;</button>';
+      document.body.appendChild(meet);
+      meetClose = meet.querySelector(".meet__close");
+      meet.addEventListener("click", function (e) {
+        if (e.target === meet || e.target === meetClose) closeMeet();
+      });
+    };
+    var openMeet = function () {
+      if (!meet) buildMeet();
+      photoLink.classList.remove("is-inviting");
+      try { localStorage.setItem(seenKey, "1"); } catch (err) {}
+      lastFocus = document.activeElement;
+      meet.classList.remove("is-open");
+      void meet.offsetWidth; // restart the animation on every open
+      meet.classList.add("is-open");
+      document.documentElement.classList.add("meet-lock");
+      meetClose.focus();
+    };
+    var closeMeet = function () {
+      meet.classList.remove("is-open");
+      document.documentElement.classList.remove("meet-lock");
+      if (lastFocus) lastFocus.focus();
+    };
+    photoLink.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      openMeet();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!meet || !meet.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeMeet();
+      else if (e.key === "Tab") { e.preventDefault(); meetClose.focus(); }
+    });
+  }
 })();

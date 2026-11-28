@@ -138,13 +138,36 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
   border-bottom-color: var(--line-soft);
 }
 .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-.nav__mark { display: flex; align-items: center; gap: 12px; }
-.nav__mono {
-  font-family: var(--label); font-size: 0.8rem; letter-spacing: 0.1em;
-  color: #fff; background: var(--accent);
-  width: 30px; height: 30px; border-radius: 7px;
-  display: grid; place-items: center; font-weight: 500;
+.nav__brand, .nav__mark { display: flex; align-items: center; gap: 12px; }
+.nav__photo-link { position: relative; display: block; flex: none; border-radius: 50%; }
+/* invitation: a ring that pulses a few times on first visit */
+.nav__photo-link::before {
+  content: ""; position: absolute; inset: -3px; border-radius: 50%;
+  border: 2px solid var(--accent); opacity: 0; pointer-events: none;
 }
+.nav__photo-link.is-inviting::before { animation: photo-ring 1.8s var(--ease) 1.2s 3; }
+/* hover / focus tooltip */
+.nav__photo-link::after {
+  content: "Say hi"; position: absolute; top: calc(100% + 10px); left: 50%;
+  transform: translate(-50%, -4px); opacity: 0; pointer-events: none; white-space: nowrap;
+  background: var(--ink); color: #fff; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.01em;
+  padding: 5px 10px; border-radius: 7px; transition: opacity .2s, transform .2s var(--ease);
+}
+.nav__photo-link:hover::after, .nav__photo-link:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.nav__wave {
+  position: absolute; right: -5px; bottom: -3px; font-size: 14px; line-height: 1;
+  transform-origin: 70% 85%; pointer-events: none;
+}
+.nav__photo-link.is-inviting .nav__wave { animation: photo-wave 1.8s ease-in-out 1.2s 3; }
+.nav__photo-link:hover .nav__wave { animation: photo-wave 1.2s ease-in-out; }
+@keyframes photo-ring { 0% { opacity: .75; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.4); } }
+@keyframes photo-wave {
+  0%, 55%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(18deg); }
+  20%, 40% { transform: rotate(-8deg); }
+}
+.nav__photo-link .nav__photo { transition: transform .25s var(--ease), box-shadow .25s; }
+.nav__photo-link:hover .nav__photo { transform: scale(1.06); box-shadow: 0 6px 16px rgba(17,20,26,0.18); }
 .nav__name { font-family: var(--display); font-size: 1.02rem; letter-spacing: -0.01em; }
 .nav__photo {
   width: 40px;
@@ -447,3 +470,76 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 /* Figures set in --label line up in columns */
 .ledger__row .num, .ledger__foot, .tl__date time,
 .certs span, .footer__mono, .stat__num { font-variant-numeric: tabular-nums; }
+
+/* =========================================================
+   NAV PHOTO OVERLAY ("Nice to meet you")
+   ========================================================= */
+.meet {
+  position: fixed; inset: 0; z-index: 1100;
+  display: none; place-items: center; padding: 24px;
+  background: rgba(17, 20, 26, 0.72);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.meet.is-open { display: grid; animation: meet-fade .3s ease both; }
+.meet-lock, .meet-lock body { overflow: hidden; }
+
+.meet__frame {
+  position: relative; margin: 0; overflow: hidden; border-radius: 18px;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.6);
+  animation: meet-pop .55s var(--ease) both;
+}
+.meet__photo {
+  display: block; width: auto; height: min(84vh, 1047px);
+  max-width: calc(100vw - 48px); object-fit: cover;
+}
+/* dark fade over the lower part of the photo, behind the greeting */
+.meet__frame::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62%;
+  background: linear-gradient(to top, rgba(10, 12, 16, 0.78) 0%, rgba(10, 12, 16, 0.6) 45%, rgba(10, 12, 16, 0));
+  pointer-events: none; animation: meet-fade .5s .2s ease both;
+}
+/* greeting sits above the bottom of the photo, roughly at jacket-hem height */
+.meet__hello {
+  position: absolute; left: 0; right: 0; bottom: 30%; z-index: 1;
+  padding: 0 22px; text-align: center; color: #fff;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+.meet__line {
+  display: block; font-family: var(--display); font-weight: 500;
+  font-size: clamp(1.35rem, 3.4vw, 1.85rem); line-height: 1.15; letter-spacing: -0.01em;
+}
+.meet__w {
+  display: inline-block; opacity: 0; transform: translateY(16px); filter: blur(6px);
+  animation: meet-word .65s var(--ease) forwards;
+  animation-delay: calc(0.4s + var(--i) * 0.11s);
+}
+.meet__sub {
+  display: block; margin-top: 8px; font-size: clamp(0.95rem, 2.2vw, 1.08rem);
+  color: rgba(255, 255, 255, 0.82); opacity: 0; transform: translateY(8px);
+  animation: meet-word .7s var(--ease) 1.15s forwards;
+}
+.meet__hello::after {
+  content: ""; display: block; width: 56px; height: 2px; margin: 16px auto 0;
+  background: #9CC6DD; transform: scaleX(0);
+  animation: meet-line .6s var(--ease) 1.55s forwards;
+}
+.meet__close {
+  position: fixed; top: 18px; right: 18px; width: 44px; height: 44px;
+  display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.08);
+  color: #fff; font-size: 1.6rem; line-height: 1;
+  transition: background .2s;
+}
+.meet__close:hover { background: rgba(255, 255, 255, 0.18); }
+
+@keyframes meet-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes meet-pop  { from { opacity: 0; transform: scale(0.92) translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes meet-word { to { opacity: 1; transform: none; filter: none; } }
+@keyframes meet-line { to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .meet.is-open, .meet__frame, .meet__frame::after, .meet__w, .meet__sub, .meet__hello::after {
+    animation: none !important; opacity: 1; transform: none; filter: none;
+  }
+  .nav__photo-link::before, .nav__wave { animation: none !important; }
+}
