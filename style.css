@@ -236,11 +236,6 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 }
 .ledger__foot-val { color: var(--accent); }
 
-.hero__scroll {
-  display: flex; align-items: center; gap: 12px; margin-top: clamp(40px, 6vw, 72px);
-  font-family: var(--label); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-faint);
-}
-
 /* Hero typography tweaks */
 .hero__title {
   font-family: var(--display);
@@ -259,12 +254,6 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 }
 
 /* (duplicate hero portrait rules removed; single definition above is used) */
-.hero__scroll-line { width: 60px; height: 1px; background: var(--line); position: relative; overflow: hidden; }
-.hero__scroll-line::after {
-  content: ""; position: absolute; inset: 0; width: 24px; background: var(--accent);
-  animation: slide 2.4s var(--ease) infinite;
-}
-@keyframes slide { 0% { transform: translateX(-26px); } 60%,100% { transform: translateX(62px); } }
 
 /* =========================================================
    ABOUT
@@ -422,7 +411,6 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal, [data-line] { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .hero__scroll-line::after { animation: none; }
   .btn, .project, .skillset__tags li { transition: none; }
 }
 
