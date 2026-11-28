@@ -90,7 +90,6 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
   color: var(--text-dim);
   display: flex; align-items: center; gap: 12px;
 }
-.eyebrow .idx { color: var(--accent); }
 
 .section__head { max-width: 760px; margin-bottom: clamp(36px, 5vw, 60px); }
 .section__title {
@@ -334,7 +333,6 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 .section--alt .project { background: var(--bg); }
 .project:hover { transform: translateY(-5px); border-color: rgba(17,20,26,0.28); box-shadow: 0 18px 40px -24px rgba(17,20,26,0.20); }
 .project__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
-.project__no { font-family: var(--label); font-size: 0.78rem; letter-spacing: 0.02em; color: var(--accent); }
 .project__field {
   font-family: var(--label); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase;
   color: var(--text-faint); border: 1px solid var(--line); border-radius: 100px; padding: 4px 12px;
@@ -460,5 +458,5 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 }
 
 /* Figures set in --label line up in columns */
-.ledger__row .num, .ledger__foot, .tl__date time, .project__no,
+.ledger__row .num, .ledger__foot, .tl__date time,
 .certs span, .footer__mono, .stat__num { font-variant-numeric: tabular-nums; }
